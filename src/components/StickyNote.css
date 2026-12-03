@@ -1,0 +1,88 @@
+.sticky-note {
+  position: relative;
+  display: inline-block;
+  max-width: 190px;
+  padding: 15px 17px 14px;
+  border-radius: 3px 3px 10px 3px;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  transform: rotate(var(--note-rotate, -3deg));
+  box-shadow:
+    0 1px 2px rgba(96, 48, 63, 0.08),
+    0 10px 20px -10px rgba(96, 48, 63, 0.22),
+    inset 0 -10px 18px -12px rgba(96, 48, 63, 0.08);
+  border: 1px solid rgba(96, 48, 63, 0.07);
+  user-select: text;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.sticky-note:hover {
+  transform: rotate(calc(var(--note-rotate, -3deg) * 0.45)) translateY(-2px);
+  box-shadow:
+    0 2px 4px rgba(96, 48, 63, 0.09),
+    0 14px 24px -10px rgba(96, 48, 63, 0.24);
+}
+
+.sticky-note--sm {
+  max-width: 156px;
+  padding: 12px 14px 11px;
+  font-size: 1.1rem;
+}
+
+.sticky-note--yellow {
+  background: linear-gradient(155deg, #fff9d6 0%, #fff3bd 100%);
+}
+
+.sticky-note--pink {
+  background: linear-gradient(155deg, #ffedf2 0%, #ffe0ea 100%);
+}
+
+.sticky-note--lavender {
+  background: linear-gradient(155deg, #f6f0ff 0%, #ede3ff 100%);
+}
+
+.sticky-note--sage {
+  background: linear-gradient(155deg, #eef7ef 0%, #e1f0e3 100%);
+}
+
+.sticky-note__tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 54px;
+  height: 17px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 255, 255, 0.58);
+  border-inline: 1px dashed rgba(176, 128, 142, 0.25);
+  box-shadow: 0 1px 3px rgba(96, 48, 63, 0.08);
+  backdrop-filter: blur(2px);
+}
+
+.sticky-note__pin {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f7b7c8, #cf6c88);
+  box-shadow: 0 2px 4px rgba(72, 31, 44, 0.28);
+}
+
+.sticky-note__body {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-note {
+    transition: none;
+  }
+  .sticky-note:hover {
+    transform: rotate(var(--note-rotate, -3deg));
+  }
+}
